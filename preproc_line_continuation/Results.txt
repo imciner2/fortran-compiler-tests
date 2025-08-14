@@ -1,0 +1,83 @@
+Original:
+program t
+   implicit none
+   real :: A    \
+   integer :: i
+
+   ! Just a comment \
+   A = 2.0
+   print *, A
+
+end
+
+ifort:
+ifort: remark #10448: Intel(R) Fortran Compiler Classic (ifort) is now deprecated and will be discontinued late 2024. Intel recommends that customers transition now to using the LLVM-based Intel(R) Fortran Compiler (ifx) for continued Windows* and Linux* support, new language support, new language features, and optimizations. Use '-diag-disable=10448' to disable this message.
+ifort (IFORT) 2021.13.1 20240703
+Copyright (C) 1985-2024 Intel Corporation.  All rights reserved.
+
+ifort: remark #10448: Intel(R) Fortran Compiler Classic (ifort) is now deprecated and will be discontinued late 2024. Intel recommends that customers transition now to using the LLVM-based Intel(R) Fortran Compiler (ifx) for continued Windows* and Linux* support, new language support, new language features, and optimizations. Use '-diag-disable=10448' to disable this message.
+# 1 "slash_end.f90"
+program t
+   implicit none
+   real :: A    &
+   integer :: i
+
+! Just a comment \
+   A = 2.0
+   print *, A
+
+end
+
+ifx:
+ifx (IFX) 2025.2.0 20250605
+Copyright (C) 1985-2025 Intel Corporation. All rights reserved.
+
+# 1 "slash_end.f90"
+program t
+   implicit none
+   real :: A    &
+   integer :: i
+
+! Just a comment \
+   A = 2.0
+   print *, A
+
+end
+
+gfortran:
+GNU Fortran (GCC) 14.3.1 20250523 (Red Hat 14.3.1-1)
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+# 1 "slash_end.f90"
+# 1 "<built-in>"
+# 1 "<command-line>"
+# 1 "slash_end.f90"
+program t
+   implicit none
+   real :: A       integer :: i
+
+
+   ! Just a comment    A = 2.0
+
+   print *, A
+
+end
+
+flang (new):
+flang version 22.0.0git (https://github.com/llvm/llvm-project.git d13341db26fde0cb9764222f6d36db8b786d6119)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+Build config: +assertions
+#line "./slash_end.f90" 1
+      program t
+      implicit none
+      real :: A integer :: i
+
+
+
+      A = 2.0
+      print *, A
+
+      end

@@ -1,0 +1,1 @@
+Test how the Fortran preprocessor in a compiler handles the \ line continuation statement
