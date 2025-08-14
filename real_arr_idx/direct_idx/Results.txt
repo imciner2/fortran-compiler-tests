@@ -1,0 +1,69 @@
+ifort:
+ifort: remark #10448: Intel(R) Fortran Compiler Classic (ifort) is now deprecated and will be discontinued late 2024. Intel recommends that customers transition now to using the LLVM-based Intel(R) Fortran Compiler (ifx) for continued Windows* and Linux* support, new language support, new language features, and optimizations. Use '-diag-disable=10448' to disable this message.
+ifort (IFORT) 2021.13.1 20240703
+Copyright (C) 1985-2024 Intel Corporation.  All rights reserved.
+
+ifort: remark #10448: Intel(R) Fortran Compiler Classic (ifort) is now deprecated and will be discontinued late 2024. Intel recommends that customers transition now to using the LLVM-based Intel(R) Fortran Compiler (ifx) for continued Windows* and Linux* support, new language support, new language features, and optimizations. Use '-diag-disable=10448' to disable this message.
+   101.0000       201.0000       301.0000       401.0000       501.0000
+   102.0000       202.0000       302.0000       402.0000       502.0000
+   103.0000       203.0000       303.0000       403.0000       503.0000
+   104.0000       204.0000       304.0000       404.0000       504.0000
+   105.0000       205.0000       305.0000       405.0000       505.0000
+   101.0000
+   204.0000
+
+
+ifx:
+ifx (IFX) 2025.2.0 20250605
+Copyright (C) 1985-2025 Intel Corporation. All rights reserved.
+
+   101.0000       201.0000       301.0000       401.0000       501.0000
+   102.0000       202.0000       302.0000       402.0000       502.0000
+   103.0000       203.0000       303.0000       403.0000       503.0000
+   104.0000       204.0000       304.0000       404.0000       504.0000
+   105.0000       205.0000       305.0000       405.0000       505.0000
+   101.0000
+   204.0000
+
+
+gfortran:
+GNU Fortran (GCC) 14.3.1 20250523 (Red Hat 14.3.1-1)
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+real_arr_idx.f90:13:18:
+
+   13 |     print *, arr( 1.5, 1 )
+      |                  1
+Warning: Legacy Extension: REAL array index at (1)
+real_arr_idx.f90:14:18:
+
+   14 |     print *, arr( 2.7, 4.9)
+      |                  1
+Warning: Legacy Extension: REAL array index at (1)
+real_arr_idx.f90:14:23:
+
+   14 |     print *, arr( 2.7, 4.9)
+      |                       1
+Warning: Legacy Extension: REAL array index at (1)
+   101.000000       201.000000       301.000000       401.000000       501.000000       102.000000       202.000000       302.000000       402.000000       502.000000       103.000000       203.000000       303.000000       403.000000       503.000000       104.000000       204.000000       304.000000       404.000000       504.000000       105.000000       205.000000       305.000000       405.000000       505.000000
+   101.000000
+   204.000000
+
+
+flang (new):
+flang version 22.0.0git (https://github.com/llvm/llvm-project.git d13341db26fde0cb9764222f6d36db8b786d6119)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+Build config: +assertions
+error: Semantic errors in real_arr_idx.f90
+./real_arr_idx.f90:13:19: error: Must have INTEGER type, but is REAL(4)
+      print *, arr( 1.5, 1 )
+                    ^^^
+./real_arr_idx.f90:14:19: error: Must have INTEGER type, but is REAL(4)
+      print *, arr( 2.7, 4.9)
+                    ^^^
+./real_arr_idx.f90:14:24: error: Must have INTEGER type, but is REAL(4)
+      print *, arr( 2.7, 4.9)
+                         ^^^
